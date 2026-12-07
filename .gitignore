@@ -6,3 +6,7 @@ _freeze/
 *_cache/
 *.quarto_ipynb
 talks/*/assets/
+talk-listing.yml
+
+/.quarto/
+**/*.quarto_ipynb

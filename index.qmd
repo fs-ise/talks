@@ -1,0 +1,11 @@
+---
+title: FS-ISE Talks
+listing:
+  contents: talk-listing.yml
+  type: table
+  fields: [title, subtitle, author]
+  field-links: [title]
+  sort: title
+  sort-ui: false
+  filter-ui: false
+---

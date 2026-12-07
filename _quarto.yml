@@ -1,0 +1,16 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+
+website:
+  title: FS-ISE Talks
+  site-url: https://fs-ise.github.io/talks/
+  navbar:
+    title: FS-ISE Talks
+
+format:
+  html:
+    theme: cosmo
+    toc: false

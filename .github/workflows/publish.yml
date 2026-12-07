@@ -20,8 +20,19 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Generate overview listing from talk metadata
+        run: ruby scripts/generate-talk-listing.rb
+
+      - name: Render talks overview
+        run: quarto render index.qmd
 
       - name: Render talk presentations
         shell: bash
