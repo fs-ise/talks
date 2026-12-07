@@ -1,0 +1,72 @@
+name: Publish talks
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Render talk presentations
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+
+          for talk_dir in talks/*; do
+            [[ -d "$talk_dir" ]] || continue
+            presentation="$talk_dir/presentation.qmd"
+            if [[ ! -f "$presentation" ]]; then
+              echo "::error::$talk_dir must contain presentation.qmd"
+              exit 1
+            fi
+
+            quarto render "$presentation"
+            rendered_dir="$talk_dir/_site"
+            if [[ ! -f "$rendered_dir/presentation.html" ]]; then
+              echo "::error::Quarto did not produce $rendered_dir/presentation.html"
+              exit 1
+            fi
+
+            published_dir="_site/$talk_dir"
+            mkdir -p "$published_dir"
+            cp -R "$rendered_dir/." "$published_dir/"
+            mv "$published_dir/presentation.html" "$published_dir/index.html"
+          done
+
+          touch _site/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
