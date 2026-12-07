@@ -1,0 +1,55 @@
+# Advancing Literature Review Automation through API-Based Searches: Design of an Independent Emulator
+
+This reveal.js presentation uses the
+[`fs-ise-presentation`](https://github.com/fs-ise/quarto-template-presentation)
+Quarto extension. The FS extension embeds Simplemenu for section navigation.
+Copier separately installs QRcode for QR-code shortcodes and Iconify for icons.
+These dependencies live in this project's `_extensions/` directory.
+
+## Work on the presentation
+
+```bash
+quarto preview presentation.qmd
+```
+
+Render the project with:
+
+```bash
+quarto render
+```
+
+The rendered site is written to `_site/`.
+
+The final `Let’s discuss` slide is ordinary Markdown in `presentation.qmd`.
+The takeaway and discussion prompt remain visible in the top row. Advance once
+to reveal the **Explore the research** heading, QR code, thank-you message, and
+all three presenter cards together. Links and quote rules use the Frankfurt
+blue accent. Edit each card's visible email and profile URLs in Markdown, and
+remove or duplicate a `.column` to change the presenter count. Keep the QR code
+under the plain **Explore the research** heading. The bundled SVG QR encodes
+`https://example.com`; update its asset if you change the destination URL.
+
+## Update dependencies
+
+Update all three top-level extensions independently of this project's files
+(updating the FS extension also updates its embedded Simplemenu):
+
+```bash
+quarto update extension --all
+```
+
+Update the Copier-managed scaffolding from the project directory:
+
+```bash
+copier update --trust
+```
+
+`presentation.qmd` is intentionally protected from Copier updates, so your
+slides remain yours. Copier records the template version and your answers in
+`.copier-answers.yml`, which is included in the initial Git commit so future
+updates can reproduce the project. If Git has no configured `user.name` and
+`user.email`, Copier still initializes the repository and stages the files;
+configure your identity and create the initial commit with
+`git commit -m "Initial commit"`. If the project is generated inside an
+existing Git worktree, Copier skips Git setup; the generated files remain
+unstaged and uncommitted in that repository.

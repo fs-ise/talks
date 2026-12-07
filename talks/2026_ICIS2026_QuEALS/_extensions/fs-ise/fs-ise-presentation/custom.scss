@@ -1,0 +1,517 @@
+/*-- scss:defaults --*/
+
+/* Logical slide typography; Reveal scales the complete 1600 × 900 canvas. */
+$presentation-font-size-root: 36px;
+
+/*-- scss:rules --*/
+
+/* Centralized dimensions use logical slide pixels and scale with Reveal's canvas. */
+:root {
+  --fs-brand-blue: #002EFF;
+  --fs-brand-black: #000000;
+  --fs-font-family: "Source Sans Pro", sans-serif;
+  --fs-body-font-size: 28px;
+  --fs-heading-1-size: 56px;
+  --fs-heading-2-size: 42px;
+  --fs-heading-3-size: 35px;
+  --fs-slide-padding-block-start: 0px;
+  --fs-slide-padding-inline-start: 0px;
+  --fs-slide-padding-inline-end: 64px;
+  --fs-footer-clearance: 78px;
+  --fs-heading-spacing: 0 0 1.2em;
+  --fs-logo-width: 152.6px;
+  --fs-logo-inset-top: 0px;
+  --fs-logo-inset-right: 0px;
+  --fs-logo-clearance: 210px;
+  --fs-presenter-card-background: #f3f6ff;
+  --fs-presenter-card-border: #d7e1ff;
+  --fs-presenter-card-padding: 16px;
+  --fs-presenter-card-gap: 16px;
+  --fs-research-qr-size: 380px;
+
+  /* Cover-only composition dimensions. */
+  --fs-cover-logo-width: 224px;
+  --fs-cover-content-right: 8%;
+  --fs-cover-content-gutter: 5%;
+  --fs-cover-content-y-padding: 8%;
+  --fs-cover-content-gap: 24px;
+  --fs-cover-title-min-size: 42px;
+  --fs-cover-title-max-size: 72px;
+  --fs-cover-subtitle-size: 42px;
+  --fs-cover-author-size: 32px;
+  --fs-cover-date-size: 28px;
+  --fs-edge-inset: 12px;
+  --fs-menu-band-bottom: 7px;
+}
+
+/* The title partial owns the cover layout, keeping these rules isolated from
+   ordinary slides. Reveal scales its 1600 x 900 canvas for smaller screens. */
+.reveal .slides section.fs-cover {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0 !important;
+  display: grid !important;
+  grid-template-columns: 25% minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  text-align: initial;
+  color: var(--fs-brand-black);
+  box-sizing: border-box;
+  container-type: inline-size;
+}
+
+/* The title slide has its own upper-left brand mark. */
+.reveal .slides section.fs-cover .fs-cover-logo {
+  position: absolute;
+  top: var(--fs-edge-inset);
+  left: var(--fs-edge-inset);
+  width: var(--fs-cover-logo-width);
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  z-index: 1;
+}
+
+.reveal .slides section.fs-cover .fs-cover-details {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: start;
+  gap: var(--fs-cover-content-gap);
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  overflow: visible;
+  padding: var(--fs-cover-content-y-padding) var(--fs-cover-content-right) var(--fs-cover-content-y-padding) var(--fs-cover-content-gutter);
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.reveal .slides section.fs-cover h1.title {
+  margin: 0;
+  color: #000000;
+  font-family: var(--fs-font-family);
+  width: 100%;
+  font-size: clamp(var(--fs-cover-title-min-size), 4.5cqw, var(--fs-cover-title-max-size));
+  font-weight: 700;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  text-align: left;
+}
+
+.reveal .slides section.fs-cover .subtitle {
+  margin: 0;
+  color: var(--fs-brand-black);
+  width: 100%;
+  font-size: var(--fs-cover-subtitle-size);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.reveal .slides section.fs-cover .author {
+  width: 100%;
+  margin: 0;
+  color: var(--fs-brand-black);
+  font-size: var(--fs-cover-author-size);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.reveal .slides section.fs-cover .author-name {
+  font-weight: 700;
+}
+
+.reveal .slides section.fs-cover .affiliation {
+  font-weight: 400;
+}
+
+.reveal .slides section.fs-cover .date {
+  width: 100%;
+  margin: 0;
+  color: var(--fs-brand-black);
+  font-size: var(--fs-cover-date-size);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.reveal .slides section.fs-cover .authors {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding-top: 16px;
+  position: relative;
+}
+
+.reveal .slides section.fs-cover .authors::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(96px, 18%);
+  border-top: 2px solid var(--fs-brand-blue);
+}
+
+/* Keep the title-slide branding separate and retain its clean navigation. */
+html.fs-cover-visible .slide-number,
+html.fs-cover-visible #custom-slide-number,
+html.fs-cover-visible .reveal .progress,
+html.fs-cover-visible .menubar,
+html.fs-cover-visible .slide-menu-button {
+  display: none !important;
+}
+
+/* Standard content padding preserves usable width for body content. Only the
+   heading reserves a clear area under the upper-right brand mark. */
+.reveal .slides section:not(.stack):not(.fs-cover) {
+  box-sizing: border-box;
+  padding: var(--fs-slide-padding-block-start) var(--fs-slide-padding-inline-end)
+    var(--fs-footer-clearance) var(--fs-slide-padding-inline-start) !important;
+}
+
+.reveal .slides section:not(.stack):not(.fs-cover) > :is(h1, h2, h3) {
+  width: calc(100% - var(--fs-logo-clearance));
+}
+
+.reveal h1 { font-size: var(--fs-heading-1-size); }
+.reveal h2 {
+  margin: var(--fs-heading-spacing);
+  font-size: var(--fs-heading-2-size);
+}
+.reveal h3 { font-size: var(--fs-heading-3-size); }
+.reveal .slides { font-size: var(--fs-body-font-size); }
+
+/* Size Quarto's copyable-code wrappers along with the code surface so their
+   background and copy control follow the content instead of spanning the slide. */
+.reveal .slides .code-copy-outer-scaffold,
+.reveal .slides .code-copy-outer-scaffold > .sourceCode {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.reveal .slides .code-copy-outer-scaffold > .sourceCode {
+  box-sizing: border-box;
+  padding: 3px;
+  border: 1px solid #b3b3b3;
+  border-radius: 3px;
+}
+
+.reveal .slides .code-copy-outer-scaffold {
+  margin-inline: 0 auto;
+}
+
+/* Slightly enlarge fenced code without changing inline code. */
+.reveal .slides pre {
+  font-size: 0.7em;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+}
+
+.reveal .slides .code-copy-outer-scaffold pre {
+  border: 0;
+  box-shadow: none;
+}
+
+/* The decorative mark is attached to every content slide, so Reveal's native
+   slide transform scales its size and insets together with all slide content. */
+.reveal .slides section:not(.stack):not(.fs-cover)::before {
+  content: "";
+  position: absolute;
+  top: var(--fs-logo-inset-top);
+  right: var(--fs-logo-inset-right);
+  width: var(--fs-logo-width);
+  aspect-ratio: 159.974 / 58.162;
+  background: url("../../../../../figures/fs_logo_blue_content.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Size the SVG-based shortcode used by the bundled offline example. */
+.reveal .slides section[data-name="Conclusion"] .quarto-qrcode {
+  width: var(--fs-research-qr-size) !important;
+}
+.reveal .slides section[data-name="Conclusion"] .quarto-qrcode > svg {
+  width: 100%;
+  height: auto;
+}
+
+/* The jmbuhr shortcode emits a full-width .qrcode div with a block image;
+   center and size that rendered image (and the canvas fallback) explicitly. */
+.reveal .slides section[data-name="Conclusion"] .center-column .qrcode :is(img, canvas) {
+  display: block;
+  width: var(--fs-research-qr-size);
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.reveal .slides section[data-name="Conclusion"] .center-column .research-qr {
+  display: block;
+  width: var(--fs-research-qr-size);
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* Give presenter profiles a quiet Frankfurt-blue surface with square corners
+   and deliberate space between cards. The research QR remains unboxed. */
+.reveal .slides section[data-name="Conclusion"] .closing-thanks > .columns {
+  display: flex;
+  gap: var(--fs-presenter-card-gap);
+}
+
+.reveal .slides section[data-name="Conclusion"] .presenter-card {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  padding: var(--fs-presenter-card-padding);
+  border: 1px solid var(--fs-presenter-card-border);
+  border-radius: 0;
+  background: var(--fs-presenter-card-background);
+}
+
+.reveal .slides section[data-name="Conclusion"] .presenter-card > p:first-child {
+  margin-top: 0;
+}
+
+.reveal .slides section[data-name="Conclusion"] .presenter-card > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Match ordinary slide links and quote rules to the FS brand accent. */
+.reveal .slides section a,
+.reveal .slides section a:visited {
+  color: var(--fs-brand-blue);
+}
+
+.reveal .slides section a:hover,
+.reveal .slides section a:focus-visible {
+  color: var(--fs-brand-blue);
+  text-decoration: underline;
+}
+
+/* Keep source citations readable while giving them less visual weight than
+   slide content. Override the normal blue link color for citation links. */
+.reveal .slides .citation,
+.reveal .slides .citation a,
+.reveal .slides .citation a:visited {
+  color: #777;
+  font-size: 0.85em;
+}
+
+/* Give the generated bibliography a little more room and readability. */
+.reveal .slides section[data-name="References"] #refs {
+  font-size: 1.2em;
+}
+
+/* Keep the closing-slide takeaway and discussion prompts prominent without
+   changing their existing typography or the Frankfurt-blue quote rule. */
+.reveal .slides section[data-name="Conclusion"] blockquote {
+  color: #2B2B2B;
+}
+
+/* Presenter email addresses remain actionable but sit below the discussion
+   copy in visual emphasis. Keep this override limited to mailto links. */
+.reveal .slides section[data-name="Conclusion"] .presenter-card a[href^="mailto:"],
+.reveal .slides section[data-name="Conclusion"] .presenter-card a[href^="mailto:"]:visited,
+.reveal .slides section[data-name="Conclusion"] .presenter-card a[href^="mailto:"]:hover,
+.reveal .slides section[data-name="Conclusion"] .presenter-card a[href^="mailto:"]:focus-visible {
+  color: #3D4F7A;
+  font-size: 0.88em;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.reveal .slides section blockquote {
+  border-left-color: var(--fs-brand-blue);
+}
+
+.reveal .slides section[data-name="Conclusion"] > .closing-thanks {
+  margin-top: 0.5em;
+}
+
+html,
+body,
+.reveal,
+.reveal .slides {
+  font-family: var(--fs-font-family);
+}
+
+/* Do not add a top margin that shifts the Reveal canvas. */
+.reveal .slides{
+  margin-top: 0 !important;
+}
+
+.reveal .progress span {
+  height: 100%;        /* ensure the inner bar fills the new height */
+  background-color: var(--fs-brand-blue);
+}
+
+/* Keep menus and overlays above slide content. */
+.reveal .slide-menu { z-index: 9999 !important; }
+.reveal .overlay,
+.reveal .drawer,
+.reveal .popup { z-index: 9999 !important; }
+
+.reveal .controls,
+
+.reveal .progress {
+  z-index: 200 !important;
+  height: 7px;
+  background-color: rgba(0, 0, 0, .2);
+  color: var(--fs-brand-blue);
+}
+
+.reveal .slides section aside {
+  position: absolute;
+  bottom: 0.5em;    /* move closer or further from the bottom */
+  left: 0;
+  width: 100%;
+  text-align: left;   /* or left/right, as you prefer */
+  font-size: 0.7em;
+}
+
+/* Diagram centring is opt-in so other figures retain Reveal's defaults. */
+.reveal .slides .fs-centered-diagram .cell-output-display,
+.reveal .slides .fs-centered-diagram svg {
+  display: block;
+  margin-inline: auto;
+  max-width: 100%;
+}
+
+/* Reusable utility for centering text and inline content within a column. */
+.reveal .slides .center-column,
+.reveal .slides .center-column p {
+  text-align: center;
+}
+
+.reveal .slides .center-column > .fragment {
+  margin-inline: 0 !important;
+}
+
+.reveal .slides section.level1.center {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.reveal .smaller {
+  font-size: 0.8em;   /* 80% of normal */
+}
+
+.reveal .much_smaller {
+  font-size: 0.6em;   /* 80% of normal */
+}
+
+/* Simplemenu provides section navigation, so suppress Quarto's separate
+   hamburger menu control on content slides. */
+.reveal .slide-menu-button {
+  display: none !important;
+}
+
+/* FS-ISE navigation skin. Simplemenu supplies the navigation behaviour and
+   native slide-number integration; all presentation-specific layout remains
+   here so the vendored upstream JavaScript and stylesheet stay untouched. */
+.reveal .menubar {
+  align-items: center;
+  background: #fff;
+  border-top: 2px solid var(--fs-brand-blue);
+  bottom: var(--fs-menu-band-bottom);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(5em, 1fr) auto minmax(5em, 1fr);
+  left: 0;
+  min-height: 2.4em;
+  padding: 0.25em 1.5em;
+  pointer-events: none;
+  right: 0;
+  transform: none !important;
+  transition: none;
+  z-index: 30;
+}
+
+/* The upstream `.menubar.bottom` rule pins the bar to the reveal viewport's
+   edge; keep the FS footer clear of Reveal's seven-pixel progress indicator. */
+.reveal .menubar.bottom {
+  bottom: var(--fs-menu-band-bottom);
+}
+
+/* The explicit FS-ISE border is the sole menu-band separator. The upstream
+   decorative rules otherwise add a lower-opacity currentColor line. */
+.reveal .menubar::before,
+.reveal .menubar::after {
+  content: none;
+}
+
+.reveal .menubar .menu {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 1.8em;
+  grid-column: 2;
+  justify-content: center;
+  justify-self: center;
+  list-style: none;
+  margin: 0;
+  max-width: calc(100% - 10em);
+  padding: 0;
+  width: max-content;
+}
+
+.reveal .menubar .menu li {
+  flex: 0 0 auto;
+}
+
+.reveal .menubar .menu a {
+  color: #333;
+  display: block;
+  padding: 0.15em 0;
+  pointer-events: auto;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.reveal .menubar .menu li.active a {
+  box-shadow: inset 0 -0.12em 0 var(--fs-brand-blue);
+  color: var(--fs-brand-blue);
+  font-weight: 700;
+  opacity: 1;
+}
+
+/* Simplemenu moves Reveal's own counter into this grid cell at ready time. */
+.reveal .menubar .slide-number {
+  background: transparent;
+  color: #003366;
+  font-size: 1em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  grid-column: 3;
+  height: auto !important;
+  justify-self: end;
+  margin-left: 1.8em;
+  margin-right: -0.75em;
+  min-width: 4em;
+  padding: 0 !important;
+  position: static !important;
+  right: auto !important;
+  text-align: right;
+  white-space: nowrap;
+}

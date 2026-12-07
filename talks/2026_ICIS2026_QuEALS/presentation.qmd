@@ -1,0 +1,246 @@
+---
+title: "Advancing Literature Review Automation through API-Based Searches: Design of an Independent Emulator"
+subtitle: "International Conference on Information Systems 2026"
+bibliography: ../references.bib
+csl: ../apa.csl
+author:
+    - name: Anna Geßler
+      affiliations:
+        - Universität Hamburg
+    - name: Karl Schnickmann
+      affiliations:
+        - Otto-Friedrich-Universität Bamberg
+    - name: Gerit Wagner
+      affiliations:
+        - Frankfurt School of Finance & Management
+---
+
+## Literature searches as an automation bottleneck {data-name="Problem"}
+
+<!-- date: "December 14, 2026" -->
+
+- Literature reviews often rely on manual database-interface searches [@li_academic_2022; @shakeel_automated_2018]
+- API-based searches promise better automation and integration [@sturm_design_2019; @WangBoellCiriello2026; @zwanenburg2023permusearch]
+- The *Crossref API* is particularly promising: it offers open-metadata access to all DOI-registered papers
+- However, it does not natively support Boolean queries [@li_academic_2022]
+- Researchers and tool developers remain dependent on providers [@gusenbauer_which_2020]
+- Can the research community build around these limitations?
+
+![](figures/literature_search_context.svg){width=80% fig-align="center"}
+
+## Objective {data-name="Objective"}
+
+Research Question:
+
+> **How can limitations of APIs be overcome without relying on search-system providers?**
+
+<br>
+
+. . . 
+
+Requirements for academic search queries include [@al-zubidy_identification_2019; @MacfarlaneRussellRoseShokraneh2022]:
+
+- Boolean operators: **AND**, **OR**, **NOT**
+- Nested queries (parentheses) and phrase searching
+- Search fields (including multi-field search)
+- Proximity operators (e.g., **NEAR**, **WITHIN**)
+- Truncation and wildcard expansion
+
+**QuEALS focus:** nested Boolean **AND/OR** and exact term matching for *Crossref*.
+
+## Design & Development {data-name="Design & Development"}
+
+- Architecture explanation (including algorithm); starting from web interface search mode (maybe even animated?)
+- Highlight agents, software components, researchers
+- Yield estimation (example)
+
+## From Web Search to QuEALS
+
+```{=html}
+<div class="queals-concept-build" role="group" aria-label="QuEALS concept shown progressively in three stages">
+  <img src="figures/QuEALS-concept-v5_0.svg" class="queals-concept-snapshot fragment fade-out" data-fragment-index="1" alt="Web-interface search and its Boolean-query limitation">
+  <img src="figures/QuEALS-concept-v5_1.svg" class="queals-concept-snapshot fragment current-visible" data-fragment-index="1" alt="QuEALS local emulation with manual and automated user options">
+  <img src="figures/QuEALS-concept-v5_2.svg" class="queals-concept-snapshot fragment current-visible" data-fragment-index="2" alt="Complete QuEALS concept, including user interaction, query execution, and algorithm illustration">
+</div>
+<style>
+.reveal .slides .queals-concept-build { position: relative; width: min(100%, 1308px); height: 649.5px; max-height: 72vh; margin: 0 auto; }
+.reveal .slides .queals-concept-snapshot { position: absolute; inset: 0; display: block; width: 100%; height: 100%; margin: 0; object-fit: contain; }
+</style>
+```
+
+::: aside
+
+Query objects: based on the *search-query* package [@EckhardtEtAl2026].
+
+:::
+
+## Yield estimation
+
+```{=html}
+<div class="yield-estimation-build" role="group" aria-label="Yield estimation for a nested AND query, shown progressively">
+  <img src="figures/AND-query-example_1.SVG" class="yield-estimation-snapshot fragment fade-out" data-fragment-index="1" alt="AND-query yield estimation: initial query structure">
+  <img src="figures/AND-query-example_2.SVG" class="yield-estimation-snapshot fragment current-visible" data-fragment-index="1" alt="AND-query yield estimation: first result counts">
+  <img src="figures/AND-query-example_3.SVG" class="yield-estimation-snapshot fragment current-visible" data-fragment-index="2" alt="AND-query yield estimation: next estimation step">
+  <img src="figures/AND-query-example_4.SVG" class="yield-estimation-snapshot fragment current-visible" data-fragment-index="3" alt="AND-query yield estimation: further query results revealed">
+  <img src="figures/AND-query-example_5.SVG" class="yield-estimation-snapshot fragment current-visible" data-fragment-index="4" alt="AND-query yield estimation: final calculation step">
+  <img src="figures/AND-query-example_6.SVG" class="yield-estimation-snapshot fragment current-visible" data-fragment-index="5" alt="Completed AND-query yield estimation">
+</div>
+<style>
+.reveal .slides .yield-estimation-build { position: absolute; top: 125px; left: 50%; width: 120%; aspect-ratio: 1280 / 570; margin: 0; transform: translateX(-50%); }
+.reveal .slides .yield-estimation-snapshot { position: absolute; inset: 0; display: block; width: 100%; height: 100%; margin: 0; object-fit: contain; }
+</style>
+```
+
+## Evaluation of errors {data-name="Evaluation"}
+
+**Query (title search):** `(strategy OR strategic) AND (technology OR digital)` 
+
+:::: {.columns .evaluation-columns}
+::: {.column width="42%"}
+
+```{=html}
+<div class="evaluation-build" role="group" aria-label="Query 1 correctness and completeness evaluation diagram, shown in three stages">
+  <img src="figures/evaluation_0.svg" class="evaluation-snapshot fragment fade-out" data-fragment-index="1" alt="Crossref-indexed records classified as matching or not matching the query">
+  <img src="figures/evaluation_1.svg" class="evaluation-snapshot fragment current-visible" data-fragment-index="1" alt="QuEALS retrieval boundary added to the records classified by query match">
+  <img src="figures/evaluation_2.svg" class="evaluation-snapshot fragment" data-fragment-index="2" alt="Possible false-positive and false-negative errors highlighted">
+</div>
+<style>
+.reveal .slides .evaluation-columns { display: flex; height: 68vh; align-items: center; }
+.reveal .slides .evaluation-columns > .column:first-child { flex: 0 0 42%; }
+.reveal .slides .evaluation-columns > .column:last-child { flex: 1 1 58%; }
+.reveal .slides .evaluation-build { position: relative; width: 100%; aspect-ratio: 756 / 491; margin: 0 auto; }
+.reveal .slides .evaluation-snapshot { position: absolute; inset: 0; display: block; width: 100%; height: 100%; margin: 0; object-fit: contain; }
+.reveal .slides .evaluation-evidence { line-height: 1.1; margin: 0; }
+.reveal .slides .evaluation-evidence.evaluation-type2 { margin-top: 0.35em; }
+.reveal .slides .evaluation-evidence p { margin: 0 0 0.08em; }
+.reveal .slides .evaluation-evidence .evaluation-heading { margin-left: -1em; }
+.reveal .slides .evaluation-evidence ul { margin: 0 0 0.14em; }
+.reveal .slides .evaluation-evidence ul ul { margin: 0 0 0.08em 1.1em; }
+.reveal .slides .evaluation-evidence li { margin: 0; }
+</style>
+```
+
+:::
+::: {.column width="58%"}
+
+```{=html}
+<div class="evaluation-evidence evaluation-type1 fragment" data-fragment-index="3" aria-label="False-positive evaluation results">
+  <p class="evaluation-heading"><strong>Error type 1 — False positives</strong></p>
+  <ul>
+    <li><strong>Evaluation approach:</strong> Check every QuEALS result against the query using the local selection method.</li>
+    <li><strong>Result:</strong> All 11,909 returned records passed; <strong>0 false positives</strong>.</li>
+  </ul>
+</div>
+<div class="evaluation-evidence evaluation-type2 fragment" data-fragment-index="4" aria-label="False-negative evaluation results">
+  <p class="evaluation-heading"><strong>Error type 2 — False negatives</strong></p>
+  <ul>
+    <li><strong>Evaluation approach:</strong> Compare QuEALS results with an independent, journal-specific ScienceDirect title search of JSIS.</li>
+    <li><strong>Outcome:</strong> ScienceDirect returned 26 records, including three discrepancies explained by:
+      <ul>
+        <li><strong>Implicit stemming/wildcard matching (2 records):</strong> ScienceDirect also returns <em>strategies</em> when searching for <em>strategy</em>, although these titles do not match the specified query.</li>
+        <li><strong>Metadata differences (1 record):</strong> The title registered with Crossref contains only the main title, whereas ScienceDirect includes an additional subtitle (DOI: <code>10.1016/0963-8687(92)90040-4</code>).</li>
+      </ul>
+    </li>
+  <li><strong>Result:</strong> After accounting for these differences, all legitimately expected records were retrieved: <strong>0 false negatives</strong>.</li>
+  </ul>
+</div>
+```
+
+:::
+::::
+
+## Evaluation of performance
+
+- **Main performance bottleneck**: Crossref API rate limits when retrieving records
+- **Performance improvement strategy**: Reducing the number of records retrieved through more realistically scoped searches
+
+```{=html}
+<div style="display: flex; justify-content: center; margin-top: 20px;">
+  <img src="figures/table-3.svg" style="width: 80%;">
+</div>
+```
+
+::: aside
+
+Journal basket 2XS consists of the *AIS Basket of Eight*.
+
+Journal basket M consists of 51 peer-reviewed IS journals.
+
+:::
+
+## Communication {data-name="Communication"}
+
+- Publication of the design for independent emulation layers
+- Responses and forum discussions on Crossref requests for academic query support [@CrossrefCommunityBoolean2019; @CrossrefCommunityBoolean2024]
+- Implementation in literature review software:
+
+  - CoLRev: environment for human and AI-supported literature reviews [@WagnerPrester2024]
+  - SearchQuery: translating, linting, improving, and automating queries [@EckhardtEtAl2026]
+  - Search execution framework (ongoing work)
+
+![](figures/overview.png){width=37% fig-align=center}
+
+## Summary & Outlook
+
+:::: {.columns}
+::: {.column width="65%"}
+
+**Conclusion**
+
+The QuEALS emulation layer addresses one barrier to automating literature searches: limited query support in provider APIs.
+
+**Discussion**
+
+- Which query features should be prioritized next?
+- How important are global search scopes compared to interdisciplinary and disciplinary ones?
+- How should (agentic) AI be used in the search workflow?
+
+<!--
+- Which review software would be the most useful first integration point?
+-->
+
+:::
+
+::: {.column width="35%"}
+:::: {.fragment data-fragment-index="0" style="margin-bottom:-120px;"}
+### Explore the research
+
+{{< qrcode https://fs-ise.github.io/handbook/research/papers/GesslerSchnickmannWagner2026.html width=380 height=380 >}}
+::::
+:::
+::::
+
+
+::: {.fragment .closing-thanks data-fragment-index="0"}
+**Thank you — we look forward to the discussion.**
+
+<br>
+
+:::: {.columns}
+::: {.column .presenter-card width="33%"}
+**Anna Geßler**
+
+*Universität Hamburg*
+
+[anna.gessler@studium.uni-hamburg.de](mailto:anna.gessler@studium.uni-hamburg.de)  
+:::
+
+::: {.column .presenter-card width="33%"}
+**Karl Schnickmann**
+
+*Otto-Friedrich-Universität Bamberg*
+
+[k.schnickmann@stud.uni-bamberg.de](mailto:k.schnickmann@stud.uni-bamberg.de)  
+:::
+
+::: {.column .presenter-card width="34%"}
+**Gerit Wagner**
+
+*Frankfurt School  of Finance & Management*
+
+[g.wagner@fs.de](mailto:g.wagner@fs.de)  
+:::
+::::
+:::
+
+## References

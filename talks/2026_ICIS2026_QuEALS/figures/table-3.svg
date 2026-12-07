@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="471pt" height="223pt" viewBox="0 0 471 223" role="img" aria-labelledby="title description">
+  <title id="title">Estimated yields by publication year, journal basket, and query</title>
+  <desc id="description">A table of estimated record counts for queries Q5 through Q10, for all years and 2025 across journal baskets 2XS, XS, S, M, and Global.</desc>
+  <g fill="none" stroke="#222" stroke-width="0.48">
+    <rect x="5.64" y="5.64" width="459.36" height="202.60"/>
+    <path d="M 95 5.64 V 208.24 M 170 5.64 V 208.24 M 213.75 5.64 V 208.24 M 257.5 5.64 V 208.24 M 301.25 5.64 V 208.24 M 345 5.64 V 208.24 M 405 5.64 V 208.24"/>
+    <path d="M 5.64 33.28 H 465 M 5.64 50.776 H 465 M 5.64 68.272 H 465 M 5.64 85.768 H 465 M 5.64 103.264 H 465 M 5.64 120.76 H 465 M 5.64 138.256 H 465 M 5.64 155.752 H 465 M 5.64 173.248 H 465 M 5.64 190.744 H 465"/>
+  </g>
+  <g fill="#000" font-family="Georgia, 'Times New Roman', serif" font-size="10.8" dominant-baseline="middle">
+    <g font-weight="bold">
+      <text x="11.14" y="19.46" font-size="10.2">Publication years</text>
+      <text x="100.5" y="19.46" font-size="10.2">Journal basket</text>
+      <text x="201.875" y="19.46" text-anchor="middle" font-size="11.2">Q5</text>
+      <text x="245.625" y="19.46" text-anchor="middle" font-size="11.2">Q6</text>
+      <text x="289.375" y="19.46" text-anchor="middle" font-size="11.2">Q7</text>
+      <text x="333.125" y="19.46" text-anchor="middle" font-size="11.2">Q8</text>
+      <text x="375" y="19.46" text-anchor="middle" font-size="11.2">Q9</text>
+      <text x="435" y="19.46" text-anchor="middle" font-size="11.2">Q10</text>
+    </g>
+    <text x="11.14" y="42.028">All years</text><text x="100.5" y="42.028">2XS</text><text x="210.25" y="42.028" text-anchor="end">31</text><text x="254" y="42.028" text-anchor="end">128</text><text x="297.75" y="42.028" text-anchor="end">179</text><text x="341.5" y="42.028" text-anchor="end">265</text><text x="401.5" y="42.028" text-anchor="end">1,157</text><text x="461.5" y="42.028" text-anchor="end">1,221</text>
+    <text x="11.14" y="59.524">All years</text><text x="100.5" y="59.524">XS</text><text x="210.25" y="59.524" text-anchor="end">68</text><text x="254" y="59.524" text-anchor="end">312</text><text x="297.75" y="59.524" text-anchor="end">682</text><text x="341.5" y="59.524" text-anchor="end">576</text><text x="401.5" y="59.524" text-anchor="end">3,273</text><text x="461.5" y="59.524" text-anchor="end">5,349</text>
+    <text x="11.14" y="77.02">All years</text><text x="100.5" y="77.02">S</text><text x="210.25" y="77.02" text-anchor="end">128</text><text x="254" y="77.02" text-anchor="end">584</text><text x="297.75" y="77.02" text-anchor="end">1,285</text><text x="341.5" y="77.02" text-anchor="end">1,138</text><text x="401.5" y="77.02" text-anchor="end">6,993</text><text x="461.5" y="77.02" text-anchor="end">8,947</text>
+    <text x="11.14" y="94.516">All years</text><text x="100.5" y="94.516">M</text><text x="210.25" y="94.516" text-anchor="end">281</text><text x="254" y="94.516" text-anchor="end">964</text><text x="297.75" y="94.516" text-anchor="end">2,741</text><text x="341.5" y="94.516" text-anchor="end">1,879</text><text x="401.5" y="94.516" text-anchor="end">9,807</text><text x="461.5" y="94.516" text-anchor="end">14,755</text>
+    <text x="11.14" y="112.012">All years</text><text x="100.5" y="112.012">Global</text><text x="210.25" y="112.012" text-anchor="end">122,616</text><text x="254" y="112.012" text-anchor="end">413,582</text><text x="297.75" y="112.012" text-anchor="end">417,487</text><text x="341.5" y="112.012" text-anchor="end">476,498</text><text x="401.5" y="112.012" text-anchor="end">1,037,590</text><text x="461.5" y="112.012" text-anchor="end">4,732,965</text>
+    <text x="11.14" y="129.508">2025</text><text x="100.5" y="129.508">2XS</text><text x="210.25" y="129.508" text-anchor="end">0</text><text x="254" y="129.508" text-anchor="end">3</text><text x="297.75" y="129.508" text-anchor="end">3</text><text x="341.5" y="129.508" text-anchor="end">5</text><text x="401.5" y="129.508" text-anchor="end">31</text><text x="461.5" y="129.508" text-anchor="end">21</text>
+    <text x="11.14" y="147.004">2025</text><text x="100.5" y="147.004">XS</text><text x="210.25" y="147.004" text-anchor="end">1</text><text x="254" y="147.004" text-anchor="end">19</text><text x="297.75" y="147.004" text-anchor="end">47</text><text x="341.5" y="147.004" text-anchor="end">12</text><text x="401.5" y="147.004" text-anchor="end">179</text><text x="461.5" y="147.004" text-anchor="end">186</text>
+    <text x="11.14" y="164.5">2025</text><text x="100.5" y="164.5">S</text><text x="210.25" y="164.5" text-anchor="end">3</text><text x="254" y="164.5" text-anchor="end">40</text><text x="297.75" y="164.5" text-anchor="end">77</text><text x="341.5" y="164.5" text-anchor="end">28</text><text x="401.5" y="164.5" text-anchor="end">386</text><text x="461.5" y="164.5" text-anchor="end">306</text>
+    <text x="11.14" y="181.996">2025</text><text x="100.5" y="181.996">M</text><text x="210.25" y="181.996" text-anchor="end">8</text><text x="254" y="181.996" text-anchor="end">57</text><text x="297.75" y="181.996" text-anchor="end">171</text><text x="341.5" y="181.996" text-anchor="end">55</text><text x="401.5" y="181.996" text-anchor="end">536</text><text x="461.5" y="181.996" text-anchor="end">495</text>
+    <text x="11.14" y="199.492">2025</text><text x="100.5" y="199.492">Global</text><text x="210.25" y="199.492" text-anchor="end">14,386</text><text x="254" y="199.492" text-anchor="end">35,216</text><text x="297.75" y="199.492" text-anchor="end">46,997</text><text x="341.5" y="199.492" text-anchor="end">25,120</text><text x="401.5" y="199.492" text-anchor="end">96,163</text><text x="461.5" y="199.492" text-anchor="end">331,487</text>
+  </g>
+</svg>

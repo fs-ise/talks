@@ -1,4 +1,7 @@
-.quarto/
+# Quarto output, caches, and intermediates
 _site/
-**/.quarto/
-**/_site/
+.quarto/
+_freeze/
+*_files/
+*_cache/
+*.quarto_ipynb
