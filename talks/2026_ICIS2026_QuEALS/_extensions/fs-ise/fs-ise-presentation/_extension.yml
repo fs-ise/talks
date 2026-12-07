@@ -29,7 +29,6 @@ contributes:
         barhtml:
           header: ""
           footer: "<nav class='menubar' aria-label='Presentation sections'><ul class='menu'></ul><div class='slide-number'></div></nav>"
+      # Shared styles and brand images live in the repository-level assets/.
       format-resources:
-        # Quarto copies an individually listed extension resource by basename.
-        # Listing the directory preserves `figures/` in the project and output.
-        - figures
+        - ../../../../../assets

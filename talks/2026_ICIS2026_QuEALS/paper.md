@@ -6,7 +6,7 @@ header-includes:
 - \usepackage{pifont}
 link-citations: false
 bibliography: references.bib
-csl: apa.csl
+csl: ../../assets/apa.csl
 crossref:
   ref-hyperlink: false
 project:

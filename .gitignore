@@ -5,3 +5,4 @@ _freeze/
 *_files/
 *_cache/
 *.quarto_ipynb
+talks/*/assets/

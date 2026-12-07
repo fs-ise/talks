@@ -1,8 +1,8 @@
 ---
 title: "Advancing Literature Review Automation through API-Based Searches: Design of an Independent Emulator"
 subtitle: "International Conference on Information Systems 2026"
-bibliography: ../references.bib
-csl: ../apa.csl
+bibliography: references.bib
+csl: ../../assets/apa.csl
 author:
     - name: Anna Geßler
       affiliations:

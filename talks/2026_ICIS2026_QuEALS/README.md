@@ -20,6 +20,13 @@ quarto render
 
 The rendered site is written to `_site/`.
 
+## References and shared assets
+
+This talk's citations are in `references.bib`. The shared APA CSL and FS-ISE
+branding images are stored directly in the repository-level `../../assets/`
+directory and bundled into `_site/assets/` when rendered. Talk-specific figures
+remain in `figures/`.
+
 The final `Let’s discuss` slide is ordinary Markdown in `presentation.qmd`.
 The takeaway and discussion prompt remain visible in the top row. Advance once
 to reveal the **Explore the research** heading, QR code, thank-you message, and
