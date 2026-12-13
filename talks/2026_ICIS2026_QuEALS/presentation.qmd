@@ -48,12 +48,6 @@ Requirements for academic search queries include [@al-zubidy_identification_2019
 
 **QuEALS focus:** nested Boolean **AND/OR** and exact term matching for *Crossref*.
 
-## Design & Development {data-name="Design & Development"}
-
-- Architecture explanation (including algorithm); starting from web interface search mode (maybe even animated?)
-- Highlight agents, software components, researchers
-- Yield estimation (example)
-
 ## From Web Search to QuEALS
 
 ```{=html}
@@ -156,7 +150,7 @@ Query objects: based on the *search-query* package [@EckhardtEtAl2026].
 
 ```{=html}
 <div style="display: flex; justify-content: center; margin-top: 20px;">
-  <img src="figures/table-3.svg" style="width: 80%;">
+  <img src="figures/table-3.svg" style="width: 87%;">
 </div>
 ```
 
